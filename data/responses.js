@@ -73,7 +73,7 @@ const weatherResponse = [
   'And there’ll be a large cack of heavy cloud covering the area, but it should stay dry enough for you to dance outside until our lord Beelzebub calls upon us.',
   'Now, if we revolve the throat circle back to the West Country, and you can see there’ll be several gits of bad weather across most of the sky.',
   'Some rain, but no more severe than soft porn.',
-  'Starting in the southeast, where it’ll be a misty day tomorrow with a droplet density of about 50,000 per spherical inch. That’s roughly as if the mist were hugging the ground like an over-affecionate and rather damp dog.',
+  'Starting in the southeast, where it’ll be a misty day tomorrow with a droplet density of about 50,000 per spherical inch. That’s roughly as if the mist were hugging the ground like an over-affectionate and rather damp dog.',
   'It’ll be a warm day tomorrow, about 20. That’s the sort of warmth you might feel on a January morning, walking into a heated drawing room after chopping some wood.',
   'The summary then: breezes.',
   'Over the Midlands now, it’ll be warm at first, but turning cocky later, around 12, and there should be some cloud around in the shape of a whore.',
