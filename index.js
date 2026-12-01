@@ -9,14 +9,14 @@ const MorrisBot = new App({
 	socketMode: true,
 });
 
-const GENERAL_REGEXP = /morris|partridge|brass|today|paper|news|truth|information|war/gi;
-const HEADLINE_REGEXP = /headline|story/gi;
-const CHRIS_REGEXP = /chris|alan/gi;
-const FACT_REGEXP = /fact|true/gi;
-const WEATHER_REGEXP = /weather|rain|snow|sunshine|forecast|cold|hail|heat|sleet/gi;
-const SPORT_REGEXP = /sport|football|tennis|golf|rugby|snooker|cycling|darts/gi;
-const FINANCE_REGEXP = /finance|money|cash|euro|quid|pound|dollar|bunce/gi;
-const ROLLCALL_REGEXP = /(rollcall|roll call)/gi;
+const GENERAL_REGEXP = /morris|partridge|brass|today|paper|news|truth|information/i;
+const HEADLINE_REGEXP = /headline|story/i;
+const CHRIS_REGEXP = /chris|alan/i;
+const FACT_REGEXP = /fact|true/i;
+const WEATHER_REGEXP = /weather|rain|snow|sunshine|forecast|cold|hail|heat|sleet/i;
+const SPORT_REGEXP = /sport|football|tennis|golf|rugby|snooker|cycling|darts/i;
+const FINANCE_REGEXP = /finance|money|cash|euro|quid|pound|dollar|bunce/i;
+const ROLLCALL_REGEXP = /(rollcall|roll call)/i;
 
 const checkForRollcall = (text) => {
 	if (text) {
