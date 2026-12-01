@@ -184,52 +184,13 @@ const headlineResponse = [
 ];
 
 const responses = {
-	generalResponse,
-  headlineResponse,
-  weatherResponse,
-  sportResponse,
-  financeResponse,
-  factResponse,
-	chrisResponse,
+  general: generalResponse,
+  headline: headlineResponse,
+  fact: factResponse,
+  chris: chrisResponse,
+  weather: weatherResponse,
+  sport: sportResponse,
+  finance: financeResponse,
 };
 
-function buildResponses() {
-	const allResponses = [];
-
-	allResponses.general = [];
-	responses.generalResponse.forEach((generalResp) => {
-		allResponses.general.push(generalResp);
-	});
-	allResponses.headline = [];
-	responses.headlineResponse.forEach((headlineResp) => {
-		allResponses.headline.push(headlineResp);
-  });
-	allResponses.fact = [];
-	responses.factResponse.forEach((factResp) => {
-		allResponses.fact.push(factResp);
-  });
-	allResponses.chris = [];
-	responses.chrisResponse.forEach((chrisResp) => {
-		allResponses.chris.push(chrisResp);
-  });
-	allResponses.weather = [];
-	responses.weatherResponse.forEach((weatherResp) => {
-		allResponses.weather.push(weatherResp);
-  });
-	allResponses.sport = [];
-	responses.sportResponse.forEach((sportResp) => {
-		allResponses.sport.push(sportResp);
-  });
-	allResponses.finance = [];
-	responses.financeResponse.forEach((financeResp) => {
-		allResponses.finance.push(financeResp);
-	});
-
-	// console.dir(allResponses);
-	return allResponses;
-}
-
-module.exports = function () {
-	const responses = buildResponses();
-	return responses;
-};
+module.exports = { responses };

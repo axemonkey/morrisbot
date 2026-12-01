@@ -1,5 +1,5 @@
 const { App } = require('@slack/bolt');
-const responses = require('./data/responses');
+const { responses } = require('./data/responses');
 
 // change this to configVars if running locally
 const MorrisBot = new App({
@@ -9,103 +9,27 @@ const MorrisBot = new App({
 	socketMode: true,
 });
 
-const GENERAL_REGEXP = /morris|partridge|brass|today|paper|news|truth|information/i;
-const HEADLINE_REGEXP = /headline|story/i;
-const CHRIS_REGEXP = /chris|alan/i;
-const FACT_REGEXP = /fact|true/i;
-const WEATHER_REGEXP = /weather|rain|snow|sunshine|forecast|cold|hail|heat|sleet/i;
-const SPORT_REGEXP = /sport|football|tennis|golf|rugby|snooker|cycling|darts/i;
-const FINANCE_REGEXP = /finance|money|cash|euro|quid|pound|dollar|bunce/i;
-const ROLLCALL_REGEXP = /(rollcall|roll call)/i;
-
-const checkForRollcall = (text) => {
-	if (text) {
-		return ROLLCALL_REGEXP.test(text);
-	}
-	return false;
-};
-
-const checkForHeadline = (text) => {
-	if (text) {
-		return HEADLINE_REGEXP.test(text);
-	}
-	return false;
-};
-
-const checkForFact = (text) => {
-	if (text) {
-		return FACT_REGEXP.test(text);
-	}
-	return false;
-};
-
-const checkForChris = (text) => {
-	if (text) {
-		return CHRIS_REGEXP.test(text);
-	}
-	return false;
-};
-
-const checkForWeather = (text) => {
-	if (text) {
-		return WEATHER_REGEXP.test(text);
-	}
-	return false;
-};
-
-const checkForSport = (text) => {
-	if (text) {
-		return SPORT_REGEXP.test(text);
-	}
-	return false;
-};
-
-const checkForFinance = (text) => {
-	if (text) {
-		return FINANCE_REGEXP.test(text);
-	}
-	return false;
-};
-
-const checkForGeneral = (text) => {
-	if (text) {
-		return GENERAL_REGEXP.test(text);
-	}
-	return false;
-};
-
-const getResponse = (type) => {
-	const responsesOfType = responses()[type];
-	const pluckResponse = Math.floor(Math.random() * responsesOfType.length);
-	return responsesOfType[pluckResponse];
-};
+const rules = [
+	{ pattern: /(rollcall|roll call)/i, category: 'general' },
+	{ pattern: /finance|money|cash|euro|quid|pound|dollar|bunce/i, category: 'finance' },
+	{ pattern: /chris|alan/i, category: 'chris' },
+	{ pattern: /fact|true/i, category: 'fact' },
+	{ pattern: /sport|football|tennis|golf|rugby|snooker|cycling|darts/i, category: 'sport' },
+	{ pattern: /weather|rain|snow|sunshine|forecast|cold|hail|heat|sleet/i, category: 'weather' },
+	{ pattern: /headline|story/i, category: 'headline' },
+	{ pattern: /morris|partridge|brass|today|paper|news|truth|information/i, category: 'general' },
+];
 
 MorrisBot.message(async ({ message, say }) => {
-	if (checkForRollcall(message.text)) {
-		const rollcallResponse = getResponse('general');
-		await say(rollcallResponse);
-	} else if (checkForFinance(message.text)) {
-		const financeResponse = getResponse('finance');
-		await say(financeResponse);
-	} else if (checkForChris(message.text)) {
-		const chrisResponse = getResponse('chris');
-		await say(chrisResponse);
-	} else if (checkForFact(message.text)) {
-		const factResponse = getResponse('fact');
-		await say(factResponse);
-  } else if (checkForSport(message.text)) {
-		const sportResponse = getResponse('sport');
-		await say(sportResponse);
-	} else if (checkForWeather(message.text)) {
-		const weatherResponse = getResponse('weather');
-		await say(weatherResponse);
-	} else if (checkForHeadline(message.text)) {
-		const headlineResponse = getResponse('headline');
-		await say(headlineResponse);
-	} else if (checkForGeneral(message.text)) {
-		const generalResponse = getResponse('general');
-		await say(generalResponse);
-	}
+	const { text } = message;
+	if (!text) return;
+
+	const rule = rules.find(({ pattern }) => pattern.test(text));
+	if (!rule) return;
+
+	const quotes = responses[rule.category];
+	const quote = quotes[Math.floor(Math.random() * quotes.length)];
+	await say(quote);
 });
 
 console.log('Starting MorrisBot...');
